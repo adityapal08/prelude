@@ -41,30 +41,44 @@ export default function Navbar({ visible = true }) {
 
   useEffect(() => {
     if (mobileOpen) {
+      document.documentElement.style.overflow = "hidden";
       document.body.style.overflow = "hidden";
       if (drawerRef.current) {
-        gsap.fromTo(
-          drawerRef.current,
-          { opacity: 0, y: -16 },
-          { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }
-        );
-        gsap.fromTo(
-          linksRef.current.filter(Boolean),
-          { y: 20, opacity: 0 },
-          {
-            y: 0,
-            opacity: 1,
-            duration: 0.4,
-            stagger: 0.06,
-            ease: "power3.out",
-            delay: 0.08,
-          }
-        );
+        const prefersReducedMotion = window.matchMedia(
+          "(prefers-reduced-motion: reduce)"
+        ).matches;
+
+        if (!prefersReducedMotion) {
+          gsap.fromTo(
+            drawerRef.current,
+            { clipPath: "inset(0% 0% 100% 0%)", opacity: 1 },
+            {
+              clipPath: "inset(0% 0% 0% 0%)",
+              opacity: 1,
+              duration: 0.42,
+              ease: "power3.out",
+            }
+          );
+          gsap.fromTo(
+            linksRef.current.filter(Boolean),
+            { y: 16, opacity: 0 },
+            {
+              y: 0,
+              opacity: 1,
+              duration: 0.35,
+              stagger: 0.045,
+              ease: "power3.out",
+              delay: 0.08,
+            }
+          );
+        }
       }
     } else {
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     }
     return () => {
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
     };
   }, [mobileOpen]);
@@ -84,13 +98,20 @@ export default function Navbar({ visible = true }) {
   };
 
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"
-        } ${scrolled
-          ? "bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3"
-          : "bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent py-5"
+    <>
+      <header
+        className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-700 ${
+          visible
+            ? "opacity-100 translate-y-0"
+            : "opacity-0 -translate-y-3 pointer-events-none"
+        } ${
+          mobileOpen
+            ? "bg-[#080808] border-b border-white/10 py-4"
+            : scrolled
+            ? "bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3"
+            : "bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent py-5"
         }`}
-    >
+      >
       <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" aria-label="PRELUDE Home" className="shrink-0 focus:outline-none">
           <BrandLogo showSubtitle />
@@ -107,13 +128,11 @@ export default function Navbar({ visible = true }) {
               <Link
                 key={item.href}
                 href={item.href}
-                className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${
-                  isActive
-                    ? "text-offwhite"
-                    : "text-muted hover:text-offwhite"
-                } after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:bg-crimson after:transition-all after:duration-300 ${
-                  isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
-                }`}
+                className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${isActive
+                  ? "text-offwhite"
+                  : "text-muted hover:text-offwhite"
+                  } after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:bg-crimson after:transition-all after:duration-300 ${isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                  }`}
               >
                 {item.isHighlight && (
                   <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-crimson shrink-0" />
@@ -157,15 +176,17 @@ export default function Navbar({ visible = true }) {
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
       </div>
+      </header>
 
-      {/* Mobile Drawer */}
+      {/* Solid Full-Screen Mobile Drawer (mounted outside header containing block) */}
       {mobileOpen && (
         <div
           id="mobile-navigation"
           ref={drawerRef}
-          className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col justify-between bg-obsidian border-t border-white/10 px-6 py-8 min-[1160px]:hidden"
+          style={{ backgroundColor: "#080808", opacity: 1 }}
+          className="fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-[#080808] pt-24 pb-8 px-6 min-[1160px]:hidden"
         >
-          <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
             {NAV_LINKS.map((item, idx) => {
               const isActive = checkIsActive(item.href);
               return (
@@ -176,14 +197,28 @@ export default function Navbar({ visible = true }) {
                     linksRef.current[idx] = el;
                   }}
                   onClick={handleNavClick}
-                  className={`flex items-center justify-between border-b border-white/10 pb-4 font-display text-2xl font-bold tracking-wide transition-colors ${isActive ? "text-offwhite" : "text-muted hover:text-offwhite"
-                    }`}
+                  className={`flex items-center justify-between border-b pb-3.5 font-display text-2xl font-bold tracking-wide transition-colors ${
+                    isActive
+                      ? "border-crimson/60 text-offwhite"
+                      : "border-white/10 text-muted hover:text-offwhite"
+                  }`}
                 >
                   <span className="flex items-center gap-3">
-                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-crimson" />}
-                    {item.label}
+                    {(isActive || item.isHighlight) && (
+                      <span
+                        aria-hidden="true"
+                        className="h-2 w-2 rounded-full bg-crimson shrink-0"
+                      />
+                    )}
+                    <span>{item.label}</span>
                   </span>
-                  <span className="font-mono text-xs text-muted">0{idx + 1}</span>
+                  <span
+                    className={`font-mono text-xs ${
+                      isActive ? "text-crimson" : "text-muted"
+                    }`}
+                  >
+                    0{idx + 1}
+                  </span>
                 </Link>
               );
             })}
@@ -216,6 +251,6 @@ export default function Navbar({ visible = true }) {
           </div>
         </div>
       )}
-    </header>
+    </>
   );
 }
