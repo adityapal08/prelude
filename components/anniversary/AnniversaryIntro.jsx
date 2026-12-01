@@ -399,7 +399,7 @@ export default function AnniversaryIntro({ onRevealStart, onComplete }) {
             <span className="h-1.5 w-1.5 rounded-full bg-crimson" />
             {ANNIVERSARY_INFO.label}
           </span>
-          <p className="mt-1 font-mono text-xs sm:text-sm tracking-[0.22em] text-muted">
+          <p className="mt-1 max-w-xl font-mono text-xs sm:text-sm leading-relaxed tracking-[0.2em] text-muted">
             {ANNIVERSARY_INFO.eventDateDisplay} &bull; {ANNIVERSARY_INFO.venueShort}
           </p>
         </div>

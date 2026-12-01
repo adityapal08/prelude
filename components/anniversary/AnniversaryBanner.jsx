@@ -26,8 +26,8 @@ export default function AnniversaryBanner() {
             </p>
           </div>
 
-          <div className="flex items-center justify-between md:justify-end gap-5">
-            <span className="font-mono text-[11px] uppercase tracking-[0.2em] text-muted">
+          <div className="flex flex-wrap items-center justify-between md:justify-end gap-4">
+            <span className="font-mono text-[11px] uppercase tracking-[0.18em] text-muted">
               {ANNIVERSARY_INFO.eventDateDisplay} &bull; {ANNIVERSARY_INFO.venueShort}
             </span>
 

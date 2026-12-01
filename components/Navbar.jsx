@@ -100,82 +100,80 @@ export default function Navbar({ visible = true }) {
   return (
     <>
       <header
-        className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-700 ${
-          visible
-            ? "opacity-100 translate-y-0"
-            : "opacity-0 -translate-y-3 pointer-events-none"
-        } ${
-          mobileOpen
+        className={`fixed top-0 left-0 right-0 z-[90] transition-all duration-700 ${visible
+          ? "opacity-100 translate-y-0"
+          : "opacity-0 -translate-y-3 pointer-events-none"
+          } ${mobileOpen
             ? "bg-[#080808] border-b border-white/10 py-4"
             : scrolled
-            ? "bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3"
-            : "bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent py-5"
-        }`}
+              ? "bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3"
+              : "bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent py-5"
+          }`}
       >
-      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link href="/" aria-label="PRELUDE Home" className="shrink-0 focus:outline-none">
-          <BrandLogo showSubtitle />
-        </Link>
+        <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+          <Link href="/" aria-label="PRELUDE Home" className="shrink-0 focus:outline-none">
+            <BrandLogo showSubtitle />
+          </Link>
 
-        {/* Minimalist Monochrome Desktop Nav with restrained Crimson active cue */}
-        <nav
-          aria-label="Primary navigation"
-          className="hidden min-[1160px]:flex items-center gap-7 xl:gap-8 shrink-0"
-        >
-          {NAV_LINKS.map((item) => {
-            const isActive = checkIsActive(item.href);
-            return (
-              <Link
-                key={item.href}
-                href={item.href}
-                className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${isActive
-                  ? "text-offwhite"
-                  : "text-muted hover:text-offwhite"
-                  } after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:bg-crimson after:transition-all after:duration-300 ${isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
-                  }`}
-              >
-                {item.isHighlight && (
-                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-crimson shrink-0" />
-                )}
-                <span>{item.label}</span>
-              </Link>
-            );
-          })}
-        </nav>
-
-        {/* Minimal Desktop Actions */}
-        <div className="hidden min-[1160px]:flex items-center gap-5 shrink-0">
-          <a
-            href={INSTITUTE_INFO.phoneHref}
-            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-mono tracking-wider text-muted hover:text-offwhite transition-colors"
+          {/* Minimalist Monochrome Desktop Nav with restrained Crimson active cue */}
+          <nav
+            aria-label="Primary navigation"
+            className="hidden min-[1160px]:flex items-center gap-7 xl:gap-8 shrink-0"
           >
-            <Phone className="h-3.5 w-3.5 text-offwhite/70" />
-            <span>{INSTITUTE_INFO.phoneDisplay}</span>
-          </a>
+            {NAV_LINKS.map((item) => {
+              const isActive = checkIsActive(item.href);
+              return (
+                <Link
+                  key={item.href}
+                  href={item.href}
+                  className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${isActive
+                    ? "text-offwhite"
+                    : "text-muted hover:text-offwhite"
+                    } after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:bg-crimson after:transition-all after:duration-300 ${isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                    }`}
+                >
+                  {item.isHighlight && (
+                    <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-crimson shrink-0" />
+                  )}
+                  <span>{item.label}</span>
+                </Link>
+              );
+            })}
+          </nav>
 
-          <MagneticButton
-            href={INSTITUTE_INFO.whatsappHref}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="shrink-0 whitespace-nowrap rounded-full border border-white/25 bg-charcoal hover:border-crimson hover:bg-crimson px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-offwhite transition-all duration-300"
+          {/* Minimal Desktop Actions */}
+          <div className="hidden min-[1160px]:flex items-center gap-5 shrink-0">
+            <a
+              href={INSTITUTE_INFO.phoneHref}
+              className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-mono tracking-wider text-muted hover:text-offwhite transition-colors"
+            >
+              <Phone className="h-3.5 w-3.5 text-offwhite/70" />
+              <span>{INSTITUTE_INFO.phoneDisplay}</span>
+            </a>
+
+            <MagneticButton
+              href={INSTITUTE_INFO.whatsappHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="shrink-0 whitespace-nowrap rounded-full border border-white/25 bg-charcoal hover:border-crimson hover:bg-crimson px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-offwhite transition-all duration-300"
+            >
+              <MessageCircle className="mr-2 h-3.5 w-3.5" />
+              Join Prelude
+            </MagneticButton>
+          </div>
+
+          {/* Mobile Hamburger */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((prev) => !prev)}
+            aria-expanded={mobileOpen}
+            aria-controls="mobile-navigation"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            className="inline-flex min-[1160px]:hidden shrink-0 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
           >
-            <MessageCircle className="mr-2 h-3.5 w-3.5" />
-            Join Prelude
-          </MagneticButton>
+            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+          </button>
         </div>
-
-        {/* Mobile Hamburger */}
-        <button
-          type="button"
-          onClick={() => setMobileOpen((prev) => !prev)}
-          aria-expanded={mobileOpen}
-          aria-controls="mobile-navigation"
-          aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex min-[1160px]:hidden shrink-0 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
-        >
-          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-        </button>
-      </div>
       </header>
 
       {/* Solid Full-Screen Mobile Drawer (mounted outside header containing block) */}
@@ -197,11 +195,10 @@ export default function Navbar({ visible = true }) {
                     linksRef.current[idx] = el;
                   }}
                   onClick={handleNavClick}
-                  className={`flex items-center justify-between border-b pb-3.5 font-display text-2xl font-bold tracking-wide transition-colors ${
-                    isActive
-                      ? "border-crimson/60 text-offwhite"
-                      : "border-white/10 text-muted hover:text-offwhite"
-                  }`}
+                  className={`flex items-center justify-between border-b pb-3.5 font-display text-2xl font-bold tracking-wide transition-colors ${isActive
+                    ? "border-crimson/60 text-offwhite"
+                    : "border-white/10 text-muted hover:text-offwhite"
+                    }`}
                 >
                   <span className="flex items-center gap-3">
                     {(isActive || item.isHighlight) && (
@@ -213,9 +210,8 @@ export default function Navbar({ visible = true }) {
                     <span>{item.label}</span>
                   </span>
                   <span
-                    className={`font-mono text-xs ${
-                      isActive ? "text-crimson" : "text-muted"
-                    }`}
+                    className={`font-mono text-xs ${isActive ? "text-crimson" : "text-muted"
+                      }`}
                   >
                     0{idx + 1}
                   </span>

@@ -359,22 +359,36 @@ export default function AnniversaryHero({ revealed = true }) {
               {ANNIVERSARY_INFO.supportingText}
             </p>
 
-            {/* Event Date & Venue Line */}
+            {/* Event Date (Left) & Venue Information (Right) */}
             <div
               ref={(el) => {
                 revealItemsRef.current[3] = el;
               }}
-              className="flex flex-wrap items-center gap-x-6 gap-y-2 border-y border-white/10 py-4 text-xs font-mono uppercase tracking-[0.18em] text-offwhite/90 opacity-0"
+              className="flex flex-col md:flex-row md:items-start gap-4 md:gap-7 border-y border-white/10 py-5 opacity-0"
             >
-              <span className="inline-flex items-center gap-2">
-                <Calendar className="h-3.5 w-3.5 text-crimson" />
-                <span>{ANNIVERSARY_INFO.eventDateDisplay}</span>
-              </span>
-              <span className="hidden sm:inline text-white/20">|</span>
-              <span className="inline-flex items-center gap-2">
-                <MapPin className="h-3.5 w-3.5 text-crimson" />
-                <span>{ANNIVERSARY_INFO.venueShort}, KOLKATA</span>
-              </span>
+              <div className="shrink-0">
+                <p className="font-mono text-[10px] uppercase tracking-[0.24em] text-muted mb-1.5">
+                  Date
+                </p>
+                <span className="inline-flex items-center gap-2 font-mono text-xs sm:text-sm uppercase tracking-[0.18em] text-offwhite">
+                  <Calendar className="h-4 w-4 text-crimson shrink-0" />
+                  <span>{ANNIVERSARY_INFO.eventDateDisplay}</span>
+                </span>
+              </div>
+
+              <div aria-hidden="true" className="hidden md:block w-px self-stretch bg-white/10" />
+
+              <div className="flex-1 min-w-0">
+                <p className="inline-flex items-center gap-2 font-display text-base sm:text-lg font-bold uppercase tracking-wide text-offwhite">
+                  <MapPin className="h-4 w-4 text-crimson shrink-0" />
+                  <span>{ANNIVERSARY_INFO.venueShort}</span>
+                </p>
+                <p className="mt-1.5 pl-6 text-xs sm:text-sm leading-relaxed text-muted">
+                  Officers Quarters, ABS/14, Kolkata - Howra Ferry,
+                  <br className="hidden sm:inline" /> Bata Nagar Officers Quarters, Pal para,
+                  <br className="hidden sm:inline" /> Batanagar, Maheshtala, West Bengal 700140
+                </p>
+              </div>
             </div>
 
             {/* Live Countdown to 2 January 2027, 00:00:00 IST */}
