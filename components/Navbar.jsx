@@ -1,0 +1,203 @@
+"use client";
+
+import { useEffect, useRef, useState } from "react";
+import { Menu, X, Phone, MessageCircle } from "lucide-react";
+import gsap from "gsap";
+import BrandLogo from "./BrandLogo";
+import MagneticButton from "./MagneticButton";
+import { INSTITUTE_INFO, NAV_LINKS } from "@/lib/preludeData";
+
+export default function Navbar({ visible = true }) {
+  const [scrolled, setScrolled] = useState(false);
+  const [activeHash, setActiveHash] = useState("#hero");
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const drawerRef = useRef(null);
+  const linksRef = useRef([]);
+
+  useEffect(() => {
+    const sectionIds = ["hero", "about", "programs", "why-prelude", "gallery", "contact"];
+    const onScroll = () => {
+      setScrolled(window.scrollY > 36);
+
+      const scrollPos = window.scrollY + 140;
+      let current = "#hero";
+      for (const id of sectionIds) {
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          current = `#${id}`;
+        }
+      }
+      setActiveHash(current);
+    };
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    if (mobileOpen) {
+      document.body.style.overflow = "hidden";
+      if (drawerRef.current) {
+        gsap.fromTo(
+          drawerRef.current,
+          { opacity: 0, y: -16 },
+          { opacity: 1, y: 0, duration: 0.35, ease: "power3.out" }
+        );
+        gsap.fromTo(
+          linksRef.current.filter(Boolean),
+          { y: 20, opacity: 0 },
+          {
+            y: 0,
+            opacity: 1,
+            duration: 0.4,
+            stagger: 0.06,
+            ease: "power3.out",
+            delay: 0.08,
+          }
+        );
+      }
+    } else {
+      document.body.style.overflow = "";
+    }
+    return () => {
+      document.body.style.overflow = "";
+    };
+  }, [mobileOpen]);
+
+  const handleNavClick = () => {
+    setMobileOpen(false);
+  };
+
+  return (
+    <header
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
+        visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"
+      } ${
+        scrolled
+          ? "bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3"
+          : "bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent py-5"
+      }`}
+    >
+      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
+        <a href="#hero" aria-label="PRELUDE Home" className="focus:outline-none">
+          <BrandLogo showSubtitle />
+        </a>
+
+        {/* Minimalist Monochrome Desktop Nav with restrained Crimson active cue */}
+        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-9">
+          {NAV_LINKS.map((item) => {
+            const isActive = activeHash === item.href;
+            return (
+              <a
+                key={item.href}
+                href={item.href}
+                className={`relative font-sans text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 ${
+                  isActive
+                    ? "text-offwhite"
+                    : "text-muted hover:text-offwhite"
+                } after:content-[''] after:absolute after:left-0 after:-bottom-1.5 after:h-px after:bg-crimson after:transition-all after:duration-300 ${
+                  isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
+                }`}
+              >
+                {item.label}
+              </a>
+            );
+          })}
+        </nav>
+
+        {/* Minimal Desktop Actions */}
+        <div className="hidden lg:flex items-center gap-4">
+          <a
+            href={INSTITUTE_INFO.phoneHref}
+            className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted hover:text-offwhite transition-colors"
+          >
+            <Phone className="h-3.5 w-3.5 text-offwhite/70" />
+            <span>{INSTITUTE_INFO.phoneDisplay}</span>
+          </a>
+
+          <MagneticButton
+            href={INSTITUTE_INFO.whatsappHref}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="rounded-full border border-white/25 bg-charcoal hover:border-crimson hover:bg-crimson px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-offwhite transition-all duration-300"
+          >
+            <MessageCircle className="mr-2 h-3.5 w-3.5" />
+            Join Prelude
+          </MagneticButton>
+        </div>
+
+        {/* Mobile Hamburger */}
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-controls="mobile-navigation"
+          aria-label={mobileOpen ? "Close menu" : "Open menu"}
+          className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
+        >
+          {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
+        </button>
+      </div>
+
+      {/* Mobile Drawer */}
+      {mobileOpen && (
+        <div
+          id="mobile-navigation"
+          ref={drawerRef}
+          className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col justify-between bg-obsidian border-t border-white/10 px-6 py-8 lg:hidden"
+        >
+          <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
+            {NAV_LINKS.map((item, idx) => {
+              const isActive = activeHash === item.href;
+              return (
+                <a
+                  key={item.href}
+                  href={item.href}
+                  ref={(el) => {
+                    linksRef.current[idx] = el;
+                  }}
+                  onClick={handleNavClick}
+                  className={`flex items-center justify-between border-b border-white/10 pb-4 font-display text-2xl font-bold tracking-wide transition-colors ${
+                    isActive ? "text-offwhite" : "text-muted hover:text-offwhite"
+                  }`}
+                >
+                  <span className="flex items-center gap-3">
+                    {isActive && <span className="h-1.5 w-1.5 rounded-full bg-crimson" />}
+                    {item.label}
+                  </span>
+                  <span className="font-mono text-xs text-muted">0{idx + 1}</span>
+                </a>
+              );
+            })}
+          </nav>
+
+          <div className="space-y-4 pt-6">
+            <p className="text-xs leading-relaxed text-muted">
+              {INSTITUTE_INFO.address}
+            </p>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <a
+                href={INSTITUTE_INFO.phoneHref}
+                onClick={handleNavClick}
+                className="flex items-center justify-center gap-2 rounded-full border border-white/20 bg-charcoal px-5 py-3.5 text-sm font-semibold text-offwhite"
+              >
+                <Phone className="h-4 w-4 text-offwhite/80" />
+                Call {INSTITUTE_INFO.phoneDisplay}
+              </a>
+              <a
+                href={INSTITUTE_INFO.whatsappHref}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={handleNavClick}
+                className="flex items-center justify-center gap-2 rounded-full bg-offwhite hover:bg-crimson hover:text-offwhite px-5 py-3.5 text-sm font-bold uppercase tracking-wider text-obsidian transition-colors"
+              >
+                <MessageCircle className="h-4 w-4" />
+                Join PRELUDE
+              </a>
+            </div>
+          </div>
+        </div>
+      )}
+    </header>
+  );
+}
