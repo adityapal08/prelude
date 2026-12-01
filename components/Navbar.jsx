@@ -1,6 +1,8 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { Menu, X, Phone, MessageCircle } from "lucide-react";
 import gsap from "gsap";
 import BrandLogo from "./BrandLogo";
@@ -8,6 +10,7 @@ import MagneticButton from "./MagneticButton";
 import { INSTITUTE_INFO, NAV_LINKS } from "@/lib/preludeData";
 
 export default function Navbar({ visible = true }) {
+  const pathname = usePathname();
   const [scrolled, setScrolled] = useState(false);
   const [activeHash, setActiveHash] = useState("#hero");
   const [mobileOpen, setMobileOpen] = useState(false);
@@ -18,6 +21,8 @@ export default function Navbar({ visible = true }) {
     const sectionIds = ["hero", "about", "programs", "why-prelude", "gallery", "contact"];
     const onScroll = () => {
       setScrolled(window.scrollY > 36);
+
+      if (pathname !== "/") return;
 
       const scrollPos = window.scrollY + 140;
       let current = "#hero";
@@ -32,7 +37,7 @@ export default function Navbar({ visible = true }) {
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
-  }, []);
+  }, [pathname]);
 
   useEffect(() => {
     if (mobileOpen) {
@@ -68,30 +73,41 @@ export default function Navbar({ visible = true }) {
     setMobileOpen(false);
   };
 
+  const checkIsActive = (href) => {
+    const cleanPath = pathname?.replace(/\/$/, "") || "/";
+    if (href === "/about") return cleanPath === "/about";
+    if (href === "/anniversary") return cleanPath === "/anniversary";
+    if (cleanPath === "/" && href.startsWith("/#")) {
+      return activeHash === href.slice(1);
+    }
+    return false;
+  };
+
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${
-        visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"
-      } ${
-        scrolled
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-700 ${visible ? "opacity-100 translate-y-0" : "opacity-0 -translate-y-3 pointer-events-none"
+        } ${scrolled
           ? "bg-obsidian/92 backdrop-blur-md border-b border-white/10 py-3"
           : "bg-gradient-to-b from-obsidian/90 via-obsidian/45 to-transparent py-5"
-      }`}
+        }`}
     >
-      <div className="mx-auto flex max-w-7xl items-center justify-between px-5 sm:px-8">
-        <a href="#hero" aria-label="PRELUDE Home" className="focus:outline-none">
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-6 px-5 sm:px-8">
+        <Link href="/" aria-label="PRELUDE Home" className="shrink-0 focus:outline-none">
           <BrandLogo showSubtitle />
-        </a>
+        </Link>
 
         {/* Minimalist Monochrome Desktop Nav with restrained Crimson active cue */}
-        <nav aria-label="Primary navigation" className="hidden lg:flex items-center gap-9">
+        <nav
+          aria-label="Primary navigation"
+          className="hidden min-[1160px]:flex items-center gap-7 xl:gap-8 shrink-0"
+        >
           {NAV_LINKS.map((item) => {
-            const isActive = activeHash === item.href;
+            const isActive = checkIsActive(item.href);
             return (
-              <a
+              <Link
                 key={item.href}
                 href={item.href}
-                className={`relative font-sans text-xs uppercase tracking-[0.18em] font-medium transition-colors duration-300 ${
+                className={`relative inline-flex shrink-0 items-center gap-1.5 whitespace-nowrap font-sans text-xs uppercase tracking-[0.16em] font-medium transition-colors duration-300 ${
                   isActive
                     ? "text-offwhite"
                     : "text-muted hover:text-offwhite"
@@ -99,17 +115,20 @@ export default function Navbar({ visible = true }) {
                   isActive ? "after:w-full" : "after:w-0 hover:after:w-full"
                 }`}
               >
-                {item.label}
-              </a>
+                {item.isHighlight && (
+                  <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-crimson shrink-0" />
+                )}
+                <span>{item.label}</span>
+              </Link>
             );
           })}
         </nav>
 
         {/* Minimal Desktop Actions */}
-        <div className="hidden lg:flex items-center gap-4">
+        <div className="hidden min-[1160px]:flex items-center gap-5 shrink-0">
           <a
             href={INSTITUTE_INFO.phoneHref}
-            className="inline-flex items-center gap-2 text-xs font-mono tracking-wider text-muted hover:text-offwhite transition-colors"
+            className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-mono tracking-wider text-muted hover:text-offwhite transition-colors"
           >
             <Phone className="h-3.5 w-3.5 text-offwhite/70" />
             <span>{INSTITUTE_INFO.phoneDisplay}</span>
@@ -119,7 +138,7 @@ export default function Navbar({ visible = true }) {
             href={INSTITUTE_INFO.whatsappHref}
             target="_blank"
             rel="noopener noreferrer"
-            className="rounded-full border border-white/25 bg-charcoal hover:border-crimson hover:bg-crimson px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-offwhite transition-all duration-300"
+            className="shrink-0 whitespace-nowrap rounded-full border border-white/25 bg-charcoal hover:border-crimson hover:bg-crimson px-5 py-2.5 text-[11px] font-semibold uppercase tracking-[0.18em] text-offwhite transition-all duration-300"
           >
             <MessageCircle className="mr-2 h-3.5 w-3.5" />
             Join Prelude
@@ -133,7 +152,7 @@ export default function Navbar({ visible = true }) {
           aria-expanded={mobileOpen}
           aria-controls="mobile-navigation"
           aria-label={mobileOpen ? "Close menu" : "Open menu"}
-          className="inline-flex lg:hidden h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
+          className="inline-flex min-[1160px]:hidden shrink-0 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
         >
           {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
         </button>
@@ -144,29 +163,28 @@ export default function Navbar({ visible = true }) {
         <div
           id="mobile-navigation"
           ref={drawerRef}
-          className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col justify-between bg-obsidian border-t border-white/10 px-6 py-8 lg:hidden"
+          className="fixed inset-x-0 top-[72px] bottom-0 z-40 flex flex-col justify-between bg-obsidian border-t border-white/10 px-6 py-8 min-[1160px]:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-5">
             {NAV_LINKS.map((item, idx) => {
-              const isActive = activeHash === item.href;
+              const isActive = checkIsActive(item.href);
               return (
-                <a
+                <Link
                   key={item.href}
                   href={item.href}
                   ref={(el) => {
                     linksRef.current[idx] = el;
                   }}
                   onClick={handleNavClick}
-                  className={`flex items-center justify-between border-b border-white/10 pb-4 font-display text-2xl font-bold tracking-wide transition-colors ${
-                    isActive ? "text-offwhite" : "text-muted hover:text-offwhite"
-                  }`}
+                  className={`flex items-center justify-between border-b border-white/10 pb-4 font-display text-2xl font-bold tracking-wide transition-colors ${isActive ? "text-offwhite" : "text-muted hover:text-offwhite"
+                    }`}
                 >
                   <span className="flex items-center gap-3">
                     {isActive && <span className="h-1.5 w-1.5 rounded-full bg-crimson" />}
                     {item.label}
                   </span>
                   <span className="font-mono text-xs text-muted">0{idx + 1}</span>
-                </a>
+                </Link>
               );
             })}
           </nav>

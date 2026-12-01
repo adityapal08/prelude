@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { MapPin, MessageCircle, Phone } from "lucide-react";
 import BrandLogo from "./BrandLogo";
 import { INSTITUTE_INFO, NAV_LINKS } from "@/lib/preludeData";
@@ -11,9 +12,9 @@ export default function Footer() {
         <div className="grid grid-cols-1 md:grid-cols-12 gap-10 pb-12 border-b border-white/10">
           {/* Brand Column */}
           <div className="md:col-span-5 space-y-4">
-            <a href="#hero" aria-label="Back to top">
+            <Link href="/" aria-label="Back to PRELUDE Home">
               <BrandLogo showSubtitle />
-            </a>
+            </Link>
             <p className="max-w-sm text-sm leading-relaxed text-muted">
               {INSTITUTE_INFO.category} dedicated to helping beginners and
               passionate musicians find their rhythm and play their story.
@@ -28,12 +29,12 @@ export default function Footer() {
             <ul className="space-y-2.5">
               {NAV_LINKS.map((link) => (
                 <li key={link.href}>
-                  <a
+                  <Link
                     href={link.href}
                     className="text-sm text-muted hover:text-offwhite transition-colors"
                   >
                     {link.label}
-                  </a>
+                  </Link>
                 </li>
               ))}
             </ul>

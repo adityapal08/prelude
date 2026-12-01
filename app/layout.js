@@ -5,6 +5,7 @@ import {
   JetBrains_Mono,
 } from "next/font/google";
 import "./globals.css";
+import GlobalTypographyEffect from "@/components/GlobalTypographyEffect";
 
 const syne = Syne({
   subsets: ["latin"],
@@ -63,6 +64,7 @@ export default function RootLayout({ children }) {
       className={`${syne.variable} ${cormorant.variable} ${jakarta.variable} ${jetbrains.variable}`}
     >
       <body className="bg-obsidian text-offwhite antialiased selection:bg-crimson/35 selection:text-offwhite">
+        <GlobalTypographyEffect />
         {children}
       </body>
     </html>

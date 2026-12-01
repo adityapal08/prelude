@@ -2,9 +2,9 @@
 
 import { useCallback, useState } from "react";
 import PageLoader from "@/components/PageLoader";
-import GlobalTypographyEffect from "@/components/GlobalTypographyEffect";
 import Navbar from "@/components/Navbar";
 import HeroSection from "@/components/HeroSection";
+import AnniversaryBanner from "@/components/anniversary/AnniversaryBanner";
 import AboutSection from "@/components/AboutSection";
 import ProgramsSection from "@/components/ProgramsSection";
 import WhyPreludeSection from "@/components/WhyPreludeSection";
@@ -22,11 +22,11 @@ export default function PreludeExperience() {
 
   return (
     <>
-      <GlobalTypographyEffect />
       <PageLoader onRevealStart={handleRevealStart} />
       <Navbar visible={heroRevealed} />
       <main>
         <HeroSection revealed={heroRevealed} />
+        <AnniversaryBanner />
         <AboutSection />
         <ProgramsSection />
         <WhyPreludeSection />
