@@ -4,14 +4,14 @@ import { useEffect, useRef } from "react";
 import Image from "next/image";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ArrowDownRight, Calendar, MapPin } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Calendar, MailOpen, MapPin } from "lucide-react";
 import MagneticButton from "@/components/MagneticButton";
 import AnniversaryCountdown from "./AnniversaryCountdown";
 import { ANNIVERSARY_INFO } from "@/lib/preludeData";
 
 gsap.registerPlugin(ScrollTrigger);
 
-export default function AnniversaryHero({ revealed = true }) {
+export default function AnniversaryHero({ revealed = true, onOpenCard }) {
   const sectionRef = useRef(null);
   const canvasRef = useRef(null);
   const headlineMasksRef = useRef([]);
@@ -405,14 +405,24 @@ export default function AnniversaryHero({ revealed = true }) {
               ref={(el) => {
                 revealItemsRef.current[5] = el;
               }}
-              className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-4 opacity-0"
+              className="pt-2 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-4 opacity-0"
             >
               <MagneticButton
                 href="#celebration-details"
-                className="group rounded-full bg-offwhite hover:bg-crimson px-8 py-4 text-xs font-bold uppercase tracking-[0.18em] text-obsidian hover:text-offwhite transition-all duration-300"
+                className="group rounded-full bg-offwhite hover:bg-crimson px-7 py-4 text-xs font-bold uppercase tracking-[0.18em] text-obsidian hover:text-offwhite transition-all duration-300"
               >
                 <span>CELEBRATE WITH US</span>
                 <ArrowDownRight className="ml-2.5 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
+              </MagneticButton>
+
+              <MagneticButton
+                onClick={onOpenCard}
+                ariaLabel="Open 18th Anniversary Special Invitation Card"
+                className="group relative rounded-full border border-crimson/85 bg-[#080808] px-7 py-4 text-xs font-bold uppercase tracking-[0.18em] text-offwhite shadow-[0_0_26px_rgba(181,18,42,0.3)] hover:bg-crimson hover:border-crimson hover:shadow-[0_0_38px_rgba(181,18,42,0.55)] transition-all duration-300"
+              >
+                <MailOpen className="mr-2.5 h-4 w-4 text-crimson group-hover:text-offwhite transition-colors" />
+                <span>OPEN ANNIVERSARY CARD</span>
+                <ArrowUpRight className="ml-2 h-4 w-4 transition-transform duration-300 group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </MagneticButton>
 
               {/* Animated Soundwave Accent */}

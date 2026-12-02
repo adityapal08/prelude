@@ -118,7 +118,7 @@ export default function Navbar({ visible = true }) {
           {/* Minimalist Monochrome Desktop Nav with restrained Crimson active cue */}
           <nav
             aria-label="Primary navigation"
-            className="hidden min-[1160px]:flex items-center gap-7 xl:gap-8 shrink-0"
+            className="hidden min-[1120px]:flex items-center gap-7 xl:gap-9 shrink-0"
           >
             {NAV_LINKS.map((item) => {
               const isActive = checkIsActive(item.href);
@@ -142,7 +142,7 @@ export default function Navbar({ visible = true }) {
           </nav>
 
           {/* Minimal Desktop Actions */}
-          <div className="hidden min-[1160px]:flex items-center gap-5 shrink-0">
+          <div className="hidden min-[1120px]:flex items-center gap-5 shrink-0">
             <a
               href={INSTITUTE_INFO.phoneHref}
               className="inline-flex shrink-0 items-center gap-2 whitespace-nowrap text-xs font-mono tracking-wider text-muted hover:text-offwhite transition-colors"
@@ -169,7 +169,7 @@ export default function Navbar({ visible = true }) {
             aria-expanded={mobileOpen}
             aria-controls="mobile-navigation"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
-            className="inline-flex min-[1160px]:hidden shrink-0 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
+            className="inline-flex min-[1120px]:hidden shrink-0 h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-charcoal text-offwhite hover:border-white/40 transition-colors"
           >
             {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
           </button>
@@ -182,7 +182,7 @@ export default function Navbar({ visible = true }) {
           id="mobile-navigation"
           ref={drawerRef}
           style={{ backgroundColor: "#080808", opacity: 1 }}
-          className="fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-[#080808] pt-24 pb-8 px-6 min-[1160px]:hidden"
+          className="fixed inset-0 z-[80] flex flex-col justify-between overflow-y-auto bg-[#080808] pt-24 pb-8 px-6 min-[1120px]:hidden"
         >
           <nav aria-label="Mobile navigation" className="flex flex-col gap-4">
             {NAV_LINKS.map((item, idx) => {
